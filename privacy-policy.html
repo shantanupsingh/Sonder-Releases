@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sonder — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0f0f12;
+      --surface: #17171c;
+      --text: #ece9e2;
+      --muted: #a6a198;
+      --accent: #e5a93c;
+      --border: #2a2a32;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #faf8f4;
+        --surface: #ffffff;
+        --text: #1c1b18;
+        --muted: #5c5850;
+        --accent: #b87814;
+        --border: #e6e0d5;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 32px;
+      color: var(--accent);
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    code {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sonder Privacy Policy</h1>
+    <div class="meta">
+      <strong>Last updated:</strong> December 21, 2026 &nbsp;·&nbsp;
+      <strong>Contact:</strong> <a href="mailto:shantanupsingh20@gmail.com">shantanupsingh20@gmail.com</a>
+    </div>
+
+    <p>Sonder is a local-first personal journaling and reflection app. Your journal belongs to you and stays on your device by default.</p>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>All journal entries, titles, tags, moods, habits, tasks, locations you attach to entries, photos, videos, audio recordings, personal dictionary terms, and local search indexes are stored <strong>locally on your device</strong> in an encrypted SQLite vault protected by your passphrase and optional biometric unlock.</p>
+    <p>Sonder has <strong>no ads</strong>, <strong>no ad SDKs</strong>, and <strong>no third-party analytics tracking</strong>. We do not sell, rent, or read your journal contents.</p>
+
+    <h2>2. Optional Cloud Integrations (Disabled Until You Enable Them)</h2>
+    <p>Sonder works offline for core journaling. External services are used <strong>only</strong> when you explicitly sign in or configure them:</p>
+    <ul>
+      <li><strong>Google Sign-In &amp; Google Drive Backup (optional):</strong> If you connect Google Drive, Sonder stores your <strong>encrypted</strong> vault backups and encrypted media in your own Google Drive app storage (<code>drive.appdata</code>). Sonder cannot read your backup without your passphrase.</li>
+      <li><strong>Live Sync Server (optional, user-configured):</strong> Disabled by default in Play Store builds. If you choose to configure your own Supabase server in Settings, encrypted sync payloads are transmitted only to the server you control.</li>
+      <li><strong>Speech-to-Text &amp; AI Providers (optional, user-configured):</strong>
+        <ul>
+          <li><strong>On-device Whisper:</strong> Audio stays 100% on your phone.</li>
+          <li><strong>Your own PC Server:</strong> Audio and text go only to the private LAN or Tailscale address you configure.</li>
+          <li><strong>Cloud STT / AI (OpenAI, Google Cloud, Gemini, Anthropic, DeepSeek, OpenRouter):</strong> Used <strong>only</strong> if you enter your own API key / Google Cloud credentials and explicitly consent in Settings. Audio or dictated text is sent directly from your device to the provider you chose under their privacy policy.</li>
+        </ul>
+      </li>
+      <li><strong>Crash Diagnostics (optional, redacted):</strong> If crash reporting (Sentry) is enabled in a build, only crash stack traces and non-personal technical metadata are sent. Journal content, audio, transcripts, passphrases, and API keys are never logged or transmitted.</li>
+    </ul>
+
+    <h2>3. Android Permissions Used</h2>
+    <ul>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Voice dictation inside Sonder, home-screen widgets, companion watch dictation, and the optional Sonder Voice overlay. Audio buffers are held in memory only during capture and zeroed after transcription.</li>
+      <li><strong>Camera &amp; Photos/Media (<code>CAMERA</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>):</strong> Attaching photos and videos you explicitly capture or pick to your journal entries.</li>
+      <li><strong>Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>):</strong> Optional location tagging on journal entries and Life Map pins when you choose to attach a place.</li>
+      <li><strong>Biometrics (<code>USE_BIOMETRIC</code>):</strong> Unlocking your local vault using your device's biometric prompt.</li>
+      <li><strong>Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>USE_EXACT_ALARM</code>, <code>SCHEDULE_EXACT_ALARM</code>):</strong> Optional daily journaling reminders and active dictation foreground status notifications.</li>
+      <li><strong>Accessibility Service &amp; Display Over Other Apps (<code>BIND_ACCESSIBILITY_SERVICE</code>, <code>SYSTEM_ALERT_WINDOW</code>) — optional:</strong> Used <strong>only</strong> when you explicitly enable <strong>Sonder Voice</strong> (system-wide voice dictation overlay). It detects focused editable text fields, inserts your dictated text into the active box, and immediately hides on password fields, banking apps, and password managers. It never reads or transmits screen contents to any server, never records keystrokes, and can be disabled at any time in Android Settings.</li>
+    </ul>
+
+    <h2>4. Data Retention &amp; Deletion</h2>
+    <p>Because your journal lives on your device (and optionally in your own Google Drive), you have complete control:</p>
+    <ul>
+      <li>Export your data anytime via <strong>Settings &rarr; Your Data &rarr; Export</strong>.</li>
+      <li>Delete individual entries or clear all local data by uninstalling Sonder.</li>
+      <li>Delete cloud backups directly from your Google Drive or within Sonder Settings.</li>
+    </ul>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>If this policy changes materially, we will update the date at the top and note changes in app release notes. For questions or data inquiries, contact <a href="mailto:shantanupsingh20@gmail.com">shantanupsingh20@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
